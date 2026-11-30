@@ -729,6 +729,19 @@
       "atualizado_em": "2026-10-28"
     },
     {
+      "id": "OUV-000326",
+      "nome": "Município de Poço das Antas",
+      "orgao": "Prefeitura Municipal de Poço das Antas",
+      "municipio": "Poço das Antas",
+      "uf": "RS",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "",
+      "email": "ouvidoria@pocodasantas.rs.gov.br",
+      "telefone": "(51)3773-1122",
+      "atualizado_em": "2026-11-30"
+    },
+    {
       "id": "OUV-000183",
       "nome": "Municipio de Ponte Serrada",
       "orgao": "Prefeitura Municipal de Ponte Serrada",
