@@ -25,7 +25,7 @@
     shell.className = 'horizontal-scroll-shell';
     if (scroller.id === 'main-nav-scroll') shell.classList.add('nav-scroll-shell');
     if (scroller.id === 'map-actions-scroll') shell.classList.add('map-actions-scroll-shell');
-    if (scroller.classList.contains('news-card-rail') || scroller.classList.contains('news-archive-grid')) {
+    if (scroller.classList.contains('news-card-rail') || scroller.classList.contains('news-recent-rail')) {
       shell.classList.add('news-scroll-shell');
     }
 
