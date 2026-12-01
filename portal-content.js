@@ -143,35 +143,70 @@
     const destaque = byDate.find((item) => item.destaque === true) || byDate[0];
     const ordered = destaque ? [destaque, ...byDate.filter((item) => item !== destaque)] : byDate;
 
-    const cards = ordered.map((item, index) => {
-      const cardClass = index === 0
-        ? 'news-card news-card-featured'
-        : (index < 3 ? 'news-card news-card-secondary' : 'news-card news-card-archive');
-      const image = safeUrl(item.imagem);
-      const meta = [datePt(item.date), item.local ? esc(item.local) : ''].filter(Boolean).join(' · ');
-      const buttons = linkButtons(item);
-      return `<article class="${cardClass} bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        ${item === destaque ? `<div class="p-3 text-white text-xs font-bold uppercase tracking-wider" style="background-color:#4B9DAB;">${esc(item.tipo || 'Notícia')} em destaque</div>` : ''}
-        <div class="news-card-body p-6 md:p-8">
-          ${image ? `<figure class="news-card-image mb-5 overflow-hidden rounded-lg bg-slate-50"><img src="${image}" alt="${esc(item.imagem_alt || item.title)}" class="w-full h-auto block">${item.imagem_legenda ? `<figcaption class="px-3 py-2 text-[11px] leading-relaxed text-slate-500 border-t border-slate-100">${esc(item.imagem_legenda)}</figcaption>` : ''}</figure>` : ''}
-          <div class="news-card-kicker text-[10px] font-bold uppercase tracking-wider mb-2" style="color:#3d7f8c;">${esc(item.tipo || 'Notícia')}</div>
-          <h3 class="news-card-title text-xl font-bold text-slate-800 mb-1">${esc(item.title)}</h3>
-          ${item.subtitulo ? `<p class="news-card-subtitle text-sm text-slate-500 mb-4">${esc(item.subtitulo)}</p>` : ''}
-          ${meta ? `<p class="text-xs text-slate-500 mb-4">${meta}</p>` : ''}
-          ${item.texto ? `<p${index === 0 ? ' id="news-featured-text"' : ''} class="news-card-text text-sm text-slate-600 leading-relaxed mb-4${index === 0 ? ' news-text-collapsed' : ''}">${esc(item.texto)}</p>${index === 0 ? '<button type="button" class="news-read-more" aria-expanded="false" aria-controls="news-featured-text" hidden>Leia mais</button>' : ''}` : ''}
-          ${item.autor ? `<p class="text-xs text-slate-500${item.fonte ? ' mb-1' : ' mb-4'}">Por ${esc(item.autor)}</p>` : ''}
-          ${item.fonte ? `<p class="text-xs text-slate-500 mb-4">Fonte: ${esc(item.fonte)}</p>` : ''}
-          ${buttons ? `<div class="news-card-actions flex flex-wrap gap-2 pt-2">${buttons}</div>` : ''}
+    const featuredCard = newsCard(destaque, 'featured');
+    const secondaryCards = ordered.slice(1, 3).map((item, index) => newsCard(item, 'secondary', index + 1));
+    const archive = ordered.slice(3);
+    const archiveCards = archive.map((item, index) => `<h4 class="news-archive-item">
+      <button type="button" class="news-open" data-news-index="${index + 3}" aria-haspopup="dialog">
+        <span class="news-archive-title">${esc(item.title)}</span>
+        ${index < 3 && item.subtitulo ? `<span class="news-archive-subtitle">${esc(item.subtitulo)}</span>` : ''}
+      </button>
+    </h4>`);
+    host.innerHTML = `<div class="news-cover">${featuredCard}${secondaryCards.length ? `<div class="news-card-rail" data-scroll-cues data-scroll-label="notícias em destaque">${secondaryCards.join('')}</div>` : ''}</div>
+      ${archiveCards.length ? `<section class="news-archive" aria-labelledby="news-archive-heading">
+        <h3 id="news-archive-heading">Mais notícias</h3>
+        <div class="news-archive-grid">
+          <div class="news-recent-rail" data-scroll-cues data-scroll-label="notícias recentes">${archiveCards.slice(0, 3).join('')}</div>
+          ${archiveCards.slice(3).join('')}
         </div>
-      </article>`;
-    });
-
-    const featuredCard = cards[0] || '';
-    const secondaryCards = cards.slice(1, 3);
-    const archiveCards = cards.slice(3);
-    host.innerHTML = `<div class="news-cover">${featuredCard}${secondaryCards.length ? `<div class="news-card-rail" data-scroll-cues data-scroll-label="notícias em destaque">${secondaryCards.join('')}</div>` : ''}</div>${archiveCards.length ? `<div class="news-archive-grid" data-scroll-cues data-scroll-label="outras notícias">${archiveCards.join('')}</div>` : ''}`;
+      </section>` : ''}
+      ${secondaryCards.length ? `<dialog class="news-dialog" aria-labelledby="news-dialog-title">
+        <div class="news-dialog-toolbar"><form method="dialog"><button type="submit" class="news-dialog-close" autofocus>Fechar</button></form></div>
+        <div class="news-dialog-content"></div>
+      </dialog>` : ''}`;
 
     setupNewsReadMore(host);
+    setupNewsDialog(host, ordered);
+  }
+
+  function newsCard(item, variant, index) {
+    const featured = variant === 'featured';
+    const secondary = variant === 'secondary';
+    const image = safeUrl(item.imagem);
+    const meta = [datePt(item.date), item.local ? esc(item.local) : ''].filter(Boolean).join(' · ');
+    const buttons = linkButtons(item);
+    const title = esc(item.title);
+    return `<article class="news-card news-card-${variant} bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      ${featured ? `<div class="p-3 text-white text-xs font-bold uppercase tracking-wider" style="background-color:#4B9DAB;">${esc(item.tipo || 'Notícia')} em destaque</div>` : ''}
+      <div class="news-card-body p-6 md:p-8">
+        ${image ? `<figure class="news-card-image mb-5 overflow-hidden rounded-lg bg-slate-50"><img src="${image}" alt="${esc(item.imagem_alt || item.title)}" class="w-full h-auto block">${item.imagem_legenda ? `<figcaption class="px-3 py-2 text-[11px] leading-relaxed text-slate-500 border-t border-slate-100">${esc(item.imagem_legenda)}</figcaption>` : ''}</figure>` : ''}
+        <div class="news-card-kicker text-[10px] font-bold uppercase tracking-wider mb-2" style="color:#3d7f8c;">${esc(item.tipo || 'Notícia')}</div>
+        <h3${variant === 'detail' ? ' id="news-dialog-title"' : ''} class="news-card-title text-xl font-bold text-slate-800 mb-1">${secondary ? `<button type="button" class="news-open" data-news-index="${index}" aria-haspopup="dialog">${title}</button>` : title}</h3>
+        ${item.subtitulo ? `<p class="news-card-subtitle text-sm text-slate-500 mb-4">${esc(item.subtitulo)}</p>` : ''}
+        ${meta ? `<p class="text-xs text-slate-500 mb-4">${meta}</p>` : ''}
+        ${item.texto && !secondary ? `<p${featured ? ' id="news-featured-text"' : ''} class="news-card-text text-sm text-slate-600 leading-relaxed mb-4${featured ? ' news-text-collapsed' : ''}">${esc(item.texto)}</p>${featured ? '<button type="button" class="news-read-more" aria-expanded="false" aria-controls="news-featured-text" hidden>Leia mais</button>' : ''}` : ''}
+        ${item.autor ? `<p class="text-xs text-slate-500${item.fonte ? ' mb-1' : ' mb-4'}">Por ${esc(item.autor)}</p>` : ''}
+        ${item.fonte ? `<p class="text-xs text-slate-500 mb-4">Fonte: ${esc(item.fonte)}</p>` : ''}
+        ${buttons ? `<div class="news-card-actions flex flex-wrap gap-2 pt-2">${buttons}</div>` : ''}
+      </div>
+    </article>`;
+  }
+
+  function setupNewsDialog(host, items) {
+    const dialog = host.querySelector('.news-dialog');
+    if (!dialog) return;
+    const content = dialog.querySelector('.news-dialog-content');
+
+    host.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-news-index]');
+      if (!trigger || dialog.open) return;
+      const item = items[Number(trigger.dataset.newsIndex)];
+      if (!item) return;
+      content.innerHTML = newsCard(item, 'detail');
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      if (window.lucide) window.lucide.createIcons();
+    });
   }
 
   function setupNewsReadMore(host) {
