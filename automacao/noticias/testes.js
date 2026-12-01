@@ -49,13 +49,14 @@ async function main() {
     if (Object.hasOwn(item, 'publicado')) assert.equal(typeof item.publicado, 'boolean');
   }
   const actualHtml = await render(items);
+  const titles = (html) => [...html.matchAll(/<h3 class="news-card-title[^"]*">(?:<button[^>]*>)?(.*?)(?:<\/button>)?<\/h3>|<span class="news-archive-title">(.*?)<\/span>/g)]
+    .map((match) => match[1] ?? match[2]);
   const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
   for (const item of items) {
-    assert.equal(actualHtml.includes(`<h3 class="news-card-title text-xl font-bold text-slate-800 mb-1">${escape(item.title)}</h3>`), item.publicado !== false);
+    assert.equal(titles(actualHtml).includes(escape(item.title)), item.publicado !== false);
   }
   console.log('OK: configuração por matéria; dados válidos; renderização e visibilidade.');
 
-  const titles = (html) => [...html.matchAll(/<h3 class="news-card-title[^\"]*">(.*?)<\/h3>/g)].map((match) => match[1]);
   const highlights = (html) => [...html.matchAll(/<article\b[\s\S]*?<\/article>/g)]
     .filter(([card]) => card.includes(' em destaque</div>')).map(([card]) => titles(card)[0]);
   const old = { title: 'Relatório antigo', date: '2026-09-22', publicado: true, destaque: true };
@@ -77,6 +78,19 @@ async function main() {
   assert.deepEqual(highlights(await render([old, { ...recent, publicado: false }])), [old.title]);
   assert.deepEqual(old, { title: 'Relatório antigo', date: '2026-09-22', publicado: true, destaque: true }, 'Renderizar não deve alterar os dados editoriais.');
   console.log('OK: destaque único, troca automática do chapéu, reserva, ocultação e republicação sem reordenar.');
+
+  const archived = Array.from({ length: 5 }, (_, index) => ({
+    title: `Notícia do arquivo ${index + 1}`,
+    date: `2026-09-0${5 - index}`,
+    texto: 'Texto integral de uma matéria antiga',
+  }));
+  const archiveHtml = await render([old, hidden, recent, middle, ...archived]);
+  assert.deepEqual(titles(archiveHtml), [recent.title, middle.title, old.title, ...archived.map((item) => item.title)]);
+  const rail = archiveHtml.match(/<div class="news-recent-rail"[^>]*>(.*?)<\/div>/s)[1];
+  assert.deepEqual(titles(rail), archived.slice(0, 3).map((item) => item.title));
+  assert.doesNotMatch(archiveHtml, /Texto integral de uma matéria antiga/);
+  assert.equal([...archiveHtml.matchAll(/class="news-archive-item"/g)].length, archived.length);
+  console.log('OK: todas as notícias publicadas têm chamada e só três entram na faixa lateral.');
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'noticias-editorial-'));
   try {
