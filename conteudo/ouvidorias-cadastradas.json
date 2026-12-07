@@ -703,6 +703,19 @@
       "atualizado_em": "2026-11-16"
     },
     {
+      "id": "OUV-000334",
+      "nome": "Instituto Municipal de Desenvolvimento de Recursos Humanos - IMPARH",
+      "orgao": "Prefeitura Municipal de Desenvolvimento de Recursos Humanos - IMPARH",
+      "municipio": "Desenvolvimento de Recursos Humanos - IMPARH",
+      "uf": "CE",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "",
+      "email": "ouvidoria@imparh.fortaleza.ce.gov.br",
+      "telefone": "(85)2018-0102",
+      "atualizado_em": "2026-12-07"
+    },
+    {
       "id": "OUV-000270",
       "nome": "IPEM-ES",
       "orgao": "",
@@ -1481,6 +1494,19 @@
       "email": "ouvidoria@portoacre.ac.gov.br",
       "telefone": "(68) 99921-4338",
       "atualizado_em": "2026-11-04"
+    },
+    {
+      "id": "OUV-000331",
+      "nome": "Ouvidoria da Prefeitura Municipal de Ribeira do Pombal/BA",
+      "orgao": "Prefeitura Municipal de Ribeira do Pombal/BA",
+      "municipio": "",
+      "uf": "BA",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://transparencia.ribeiradopombal.ba.gov.br/ouvidoria",
+      "email": "ouvidoria@ribeiradopombal.ba.gov.br",
+      "telefone": "(75) 99883-8925",
+      "atualizado_em": "2026-12-07"
     },
     {
       "id": "OUV-000042",
@@ -2276,6 +2302,19 @@
       "atualizado_em": "2026-11-11"
     },
     {
+      "id": "OUV-000330",
+      "nome": "Ouvidoria Geral de Taboão da Serra",
+      "orgao": "",
+      "municipio": "Taboão da Serra",
+      "uf": "SP",
+      "esfera": "Federal",
+      "poder": "Executivo",
+      "site": "https://www.ts.sp.gov.br/ouvidoria-geral-e-da-saude-de-taboao-da-serra",
+      "email": "ouvidoria@taboaodaserra.sp.gov.br",
+      "telefone": "(11) 4788-5609",
+      "atualizado_em": "2026-12-07"
+    },
+    {
       "id": "OUV-000047",
       "nome": "Ouvidoria Geral do  Município de Itapeva",
       "orgao": "Prefeitura Municipal de Itapeva",
@@ -2573,6 +2612,19 @@
       "email": "",
       "telefone": "(54)3338-1244",
       "atualizado_em": "2026-11-11"
+    },
+    {
+      "id": "OUV-000333",
+      "nome": "Ouvidoria Geral do Municpio de Foz do Iguaçu",
+      "orgao": "Municpio",
+      "municipio": "",
+      "uf": "PR",
+      "esfera": "",
+      "poder": "Executivo",
+      "site": "https://www.foz.pr.gov.br/ouvidoria/",
+      "email": "ouvidoriageral@pmfi.pr.gov.br",
+      "telefone": "(45) 2105-1414",
+      "atualizado_em": "2026-12-07"
     },
     {
       "id": "OUV-000319",
@@ -2911,6 +2963,19 @@
       "email": "ouvidoriamunicipal@guaxupe.mg.gov.br",
       "telefone": "(35) 3551-5566",
       "atualizado_em": "2026-10-29"
+    },
+    {
+      "id": "OUV-000332",
+      "nome": "Ouvidoria Municipal de Ibirité",
+      "orgao": "Prefeitura Municipal de Ibirité",
+      "municipio": "Ibirité",
+      "uf": "MG",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://www.ibirite.mg.gov.br/ouvidoria",
+      "email": "ouvidoria@ibirite.mg.gov.br",
+      "telefone": "(31)3079-6070",
+      "atualizado_em": "2026-12-07"
     },
     {
       "id": "OUV-000223",
