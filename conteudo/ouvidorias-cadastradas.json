@@ -2796,6 +2796,19 @@
       "atualizado_em": "2026-11-04"
     },
     {
+      "id": "OUV-000336",
+      "nome": "Ouvidoria Muncipal de Ivinhema",
+      "orgao": "Muncipal",
+      "municipio": "Ivinhema",
+      "uf": "MS",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://www.ivinhema.ms.gov.br/portal/ouvidoria",
+      "email": "ouvidoria@ivinhema.ms.gov.br",
+      "telefone": "(67)9998-32391",
+      "atualizado_em": "2026-12-08"
+    },
+    {
       "id": "OUV-000039",
       "nome": "Ouvidoria Municipal",
       "orgao": "",
@@ -3873,6 +3886,32 @@
       "email": "ouvidoria@navirai.ms.gov.br",
       "telefone": "(67) (67) 3409-1599",
       "atualizado_em": "2026-11-05"
+    },
+    {
+      "id": "OUV-000337",
+      "nome": "Prefeitura Municipal de Pedras Grandes",
+      "orgao": "Prefeitura Municipal de Pedras Grandes",
+      "municipio": "Pedras Grandes",
+      "uf": "SC",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "",
+      "email": "ouvidoria@pedrasgrandes.sc.gov.br",
+      "telefone": "(48)3659-3000",
+      "atualizado_em": "2026-12-08"
+    },
+    {
+      "id": "OUV-000338",
+      "nome": "Prefeitura Municipal de Santa Luzia",
+      "orgao": "Prefeitura Municipal de Santa Luzia",
+      "municipio": "Santa Luzia",
+      "uf": "MG",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "",
+      "email": "ouvidoria@santaluzia.mg.gov.br",
+      "telefone": "(31)6341-5271",
+      "atualizado_em": "2026-12-08"
     },
     {
       "id": "OUV-000232",
