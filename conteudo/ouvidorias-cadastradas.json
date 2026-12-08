@@ -2211,6 +2211,19 @@
       "atualizado_em": "2026-10-30"
     },
     {
+      "id": "OUV-000335",
+      "nome": "Ouvidoria Geral da Prefeitura Municipal de Macaé",
+      "orgao": "Prefeitura Municipal de Macaé",
+      "municipio": "Macaé",
+      "uf": "RJ",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://macae.rj.gov.br/ouvidoria/conteudo/titulo/fale-com-a-ouvidoria",
+      "email": "ouvidoria@macae.rj.gov.br",
+      "telefone": "(22) 2772-6333",
+      "atualizado_em": "2026-12-08"
+    },
+    {
       "id": "OUV-000305",
       "nome": "Ouvidoria Geral da Prefeitura Municipal de Upanema",
       "orgao": "Prefeitura Municipal de Upanema",
