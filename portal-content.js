@@ -46,6 +46,15 @@
     }).format(d);
   };
 
+  const brasiliaDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+
+  function todayInBrasilia() {
+    const parts = Object.fromEntries(brasiliaDate.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+
   async function fetchItems(url) {
     try {
       const res = await fetch(url, { cache: 'no-store' });
@@ -129,13 +138,18 @@
     const host = document.getElementById('noticias-dinamicas');
     if (!host) return;
 
-    items.forEach((item) => {
-      if (!item || !item.substitui) return;
+    const today = todayInBrasilia();
+    const available = items.filter((item) => item && (
+      !/^\d{4}-\d{2}-\d{2}$/.test(item.date || '') || item.date <= today
+    ));
+
+    available.forEach((item) => {
+      if (!item.substitui) return;
       const id = String(item.substitui).replace(/"/g, '\\"');
       document.querySelectorAll(`[data-legacy-id="${id}"]`).forEach((el) => el.classList.add('hidden'));
     });
 
-    const visiveis = items.filter((item) => item && item.publicado !== false);
+    const visiveis = available.filter((item) => item.publicado !== false);
     if (!visiveis.length) return;
 
     // A ordem depende da data editorial, nunca do momento em que a edição foi salva/publicada.
@@ -293,7 +307,7 @@
     host.innerHTML = ordered.map((item) => card(item)).join('');
     section.classList.toggle('hidden', !ordered.length);
     const updateHighlights = () => {
-      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const today = todayInBrasilia();
       const highlights = ordered.filter((item) => /^\d{4}-\d{2}-\d{2}$/.test(item.incluido_em || '') && /^\d{4}-\d{2}-\d{2}$/.test(item.destaque_ate || '') && item.incluido_em <= today && item.destaque_ate >= today);
       featured.innerHTML = highlights.map((item) => card(item, true)).join('');
       featured.classList.toggle('hidden', !highlights.length);
