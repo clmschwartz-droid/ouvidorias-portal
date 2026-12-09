@@ -16,11 +16,19 @@ function readItems(directory) {
     .sort().map((name) => JSON.parse(fs.readFileSync(path.join(directory, folder, name), 'utf8')));
 }
 
-async function render(items) {
+const beforeMidnight = '2026-12-10T02:59:59Z';
+const midnight = '2026-12-10T03:00:00Z';
+
+async function render(items, now = beforeMidnight) {
+  class FixedDate extends Date {
+    constructor(...args) {
+      super(...(args.length ? args : [now]));
+    }
+  }
   const host = { innerHTML: '', querySelector: () => null };
   let ready;
   const context = {
-    console, Intl, Date,
+    console, Intl, Date: FixedDate,
     window: { location: { hostname: 'ouvidoriasbrasileiras.com.br' } },
     document: {
       readyState: 'loading',
@@ -48,12 +56,15 @@ async function main() {
     assert.match(item.date, /^\d{4}-\d{2}-\d{2}$/);
     if (Object.hasOwn(item, 'publicado')) assert.equal(typeof item.publicado, 'boolean');
   }
+  const publicDate = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date(beforeMidnight));
   const actualHtml = await render(items);
   const titles = (html) => [...html.matchAll(/<h3 class="news-card-title[^"]*">(?:<button[^>]*>)?(.*?)(?:<\/button>)?<\/h3>|<span class="news-archive-title">(.*?)<\/span>/g)]
     .map((match) => match[1] ?? match[2]);
   const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
   for (const item of items) {
-    assert.equal(titles(actualHtml).includes(escape(item.title)), item.publicado !== false);
+    assert.equal(titles(actualHtml).includes(escape(item.title)), item.publicado !== false && item.date <= publicDate);
   }
   console.log('OK: configuração por matéria; dados válidos; renderização e visibilidade.');
 
@@ -78,6 +89,20 @@ async function main() {
   assert.deepEqual(highlights(await render([old, { ...recent, publicado: false }])), [old.title]);
   assert.deepEqual(old, { title: 'Relatório antigo', date: '2026-09-22', publicado: true, destaque: true }, 'Renderizar não deve alterar os dados editoriais.');
   console.log('OK: destaque único, troca automática do chapéu, reserva, ocultação e republicação sem reordenar.');
+
+  const scheduled = { ...recent, title: 'Matéria agendada', date: '2026-12-10' };
+  const scheduledHidden = { ...scheduled, title: 'Matéria agendada e ocultada', publicado: false };
+  const noDate = { title: 'Matéria legada sem data' };
+  const onAir = [recent, scheduled, scheduledHidden, noDate];
+  const early = await render(onAir, beforeMidnight);
+  assert.deepEqual(titles(early), [recent.title, noDate.title]);
+  assert.deepEqual(highlights(early), [recent.title]);
+  const onDay = await render(onAir, midnight);
+  assert.deepEqual(titles(onDay), [scheduled.title, recent.title, noDate.title]);
+  assert.deepEqual(highlights(onDay), [scheduled.title]);
+  assert.equal(await render([scheduled], beforeMidnight), '');
+  console.log('OK: data futura aguarda meia-noite em Brasília, inclusive para o destaque; item ocultado continua oculto.');
+
 
   const archived = Array.from({ length: 5 }, (_, index) => ({
     title: `Notícia do arquivo ${index + 1}`,
