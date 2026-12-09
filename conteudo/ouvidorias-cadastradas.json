@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "id": "OUV-000341",
+      "nome": "AGENCIA AMAZONENSE DE DESENVOLVIMENTO CULTURAL OUVIDORIA",
+      "orgao": "",
+      "municipio": "",
+      "uf": "",
+      "esfera": "",
+      "poder": "Executivo",
+      "site": "https://www.agenciacultural.org.br/ouvidoria/",
+      "email": "ouvidoria@agenciacultural.org.br",
+      "telefone": "(92)99367-3002",
+      "atualizado_em": "2026-12-09"
+    },
+    {
       "id": "OUV-000265",
       "nome": "AMAZUL Amazonia Azul Tecnologia de Defesa S/A",
       "orgao": "",
@@ -1093,6 +1106,19 @@
       "atualizado_em": "2026-11-11"
     },
     {
+      "id": "OUV-000339",
+      "nome": "Ouvidoria da Câmara municipal de Bom Jesus do Araguaia",
+      "orgao": "Câmara Municipal de Bom Jesus do Araguaia",
+      "municipio": "Bom Jesus do Araguaia",
+      "uf": "MT",
+      "esfera": "Municipal",
+      "poder": "Legislativo",
+      "site": "https://www.bomjesusdoaraguaia.mt.leg.br/ouvidoria",
+      "email": "ouvidoriabja@gmail.com",
+      "telefone": "(66)98459-0433",
+      "atualizado_em": "2026-12-09"
+    },
+    {
       "id": "OUV-000129",
       "nome": "Ouvidoria da Câmara Municipal de Brochier",
       "orgao": "Câmara Municipal de Brochier",
@@ -1156,6 +1182,19 @@
       "email": "ouvidoriacamaracdjulio@gmail.com",
       "telefone": "(65) 3387-1117",
       "atualizado_em": "2026-11-04"
+    },
+    {
+      "id": "OUV-000340",
+      "nome": "Ouvidoria da Câmara Municipal de Curvelo",
+      "orgao": "Câmara Municipal de Curvelo",
+      "municipio": "Curvelo",
+      "uf": "MG",
+      "esfera": "Municipal",
+      "poder": "Legislativo",
+      "site": "",
+      "email": "ouvidoria@cmcurvelo.mg.gov.br",
+      "telefone": "(38) 98422-6414",
+      "atualizado_em": "2026-12-09"
     },
     {
       "id": "OUV-000085",
@@ -1897,6 +1936,19 @@
       "email": "ouvidoria@guarulhos.sp.gov.br",
       "telefone": "(80)0055-1715",
       "atualizado_em": "2026-11-11"
+    },
+    {
+      "id": "OUV-000342",
+      "nome": "Ouvidoria do Município de Guarulhos/SP",
+      "orgao": "Município de Guarulhos/SP",
+      "municipio": "Guarulhos",
+      "uf": "SP",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://www.guarulhos.sp.gov.br/ouvidoria-do-municipio",
+      "email": "ouvidoria@guarulhos.sp.gov.br",
+      "telefone": "08000 551 715",
+      "atualizado_em": "2026-12-09"
     },
     {
       "id": "OUV-000037",
