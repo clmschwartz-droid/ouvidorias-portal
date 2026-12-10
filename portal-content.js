@@ -190,6 +190,10 @@
     const meta = [datePt(item.date), item.local ? esc(item.local) : ''].filter(Boolean).join(' · ');
     const buttons = linkButtons(item);
     const title = esc(item.title);
+    const quotes = secondary ? '' : newsQuotes(item.citacoes);
+    const readMore = featured && (item.texto || quotes)
+      ? `<button type="button" class="news-read-more" aria-expanded="false" aria-controls="${[item.texto && 'news-featured-text', quotes && 'news-featured-quotes'].filter(Boolean).join(' ')}"${quotes ? '' : ' hidden'}>Leia mais</button>`
+      : '';
     return `<article class="news-card news-card-${variant} bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       ${featured ? `<div class="p-3 text-white text-xs font-bold uppercase tracking-wider" style="background-color:#4B9DAB;">${esc(item.tipo || 'Notícia')} em destaque</div>` : ''}
       <div class="news-card-body p-6 md:p-8">
@@ -198,12 +202,22 @@
         <h3${variant === 'detail' ? ' id="news-dialog-title"' : ''} class="news-card-title text-xl font-bold text-slate-800 mb-1">${secondary ? `<button type="button" class="news-open" data-news-index="${index}" aria-haspopup="dialog">${title}</button>` : title}</h3>
         ${item.subtitulo ? `<p class="news-card-subtitle text-sm text-slate-500 mb-4">${esc(item.subtitulo)}</p>` : ''}
         ${meta ? `<p class="text-xs text-slate-500 mb-4">${meta}</p>` : ''}
-        ${item.texto && !secondary ? `<p${featured ? ' id="news-featured-text"' : ''} class="news-card-text text-sm text-slate-600 leading-relaxed mb-4${featured ? ' news-text-collapsed' : ''}">${esc(item.texto)}</p>${featured ? '<button type="button" class="news-read-more" aria-expanded="false" aria-controls="news-featured-text" hidden>Leia mais</button>' : ''}` : ''}
+        ${item.texto && !secondary ? `<p${featured ? ' id="news-featured-text"' : ''} class="news-card-text text-sm text-slate-600 leading-relaxed mb-4${featured ? ' news-text-collapsed' : ''}${quotes ? ' whitespace-pre-line' : ''}">${esc(item.texto)}</p>` : ''}
+        ${readMore}
+        ${quotes ? `<div${featured ? ' id="news-featured-quotes" hidden' : ''}>${quotes}</div>` : ''}
         ${item.autor ? `<p class="text-xs text-slate-500${item.fonte ? ' mb-1' : ' mb-4'}">Por ${esc(item.autor)}</p>` : ''}
         ${item.fonte ? `<p class="text-xs text-slate-500 mb-4">Fonte: ${esc(item.fonte)}</p>` : ''}
         ${buttons ? `<div class="news-card-actions flex flex-wrap gap-2 pt-2">${buttons}</div>` : ''}
       </div>
     </article>`;
+  }
+
+  function newsQuotes(quotes) {
+    if (!Array.isArray(quotes?.trechos)) return '';
+    const excerpts = quotes.trechos.filter((text) => typeof text === 'string' && text.trim());
+    if (!excerpts.length) return '';
+    const introduction = quotes.introducao ? `<p class="text-sm text-slate-600 leading-relaxed mb-3">${esc(quotes.introducao)}</p>` : '';
+    return introduction + excerpts.map((text) => `<blockquote lang="es" class="border-l-2 border-slate-200 pl-3 mb-3 text-sm text-slate-600 leading-relaxed"><em>${esc(text)}</em></blockquote>`).join('');
   }
 
   function setupNewsDialog(host, items) {
@@ -225,12 +239,13 @@
 
   function setupNewsReadMore(host) {
     const text = host.querySelector('#news-featured-text');
+    const quotes = host.querySelector('#news-featured-quotes');
     const button = host.querySelector('.news-read-more');
-    if (!text || !button) return;
+    if (!button) return;
 
     const update = () => {
       // A seção começa oculta; o observer também mede quando ela é aberta.
-      if (!text.getClientRects().length) return;
+      if (quotes || !text?.getClientRects().length) return;
       const expanded = button.getAttribute('aria-expanded') === 'true';
       button.hidden = !expanded && text.scrollHeight <= text.clientHeight + 1;
     };
@@ -239,7 +254,8 @@
       const expanded = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(expanded));
       button.textContent = expanded ? 'Leia menos' : 'Leia mais';
-      text.classList.toggle('news-text-collapsed', !expanded);
+      text?.classList.toggle('news-text-collapsed', !expanded);
+      if (quotes) quotes.hidden = !expanded;
       // Recolher uma matéria longa mantém o controle visível e o foco no botão.
       if (!expanded && button.getBoundingClientRect().bottom < 0) {
         button.scrollIntoView({ block: 'nearest' });
@@ -247,6 +263,7 @@
       update();
     });
 
+    if (quotes) return;
     if (window.ResizeObserver) {
       const observer = new ResizeObserver(update);
       observer.observe(text);
