@@ -103,6 +103,19 @@ async function main() {
   assert.equal(await render([scheduled], beforeMidnight), '');
   console.log('OK: data futura aguarda meia-noite em Brasília, inclusive para o destaque; item ocultado continua oculto.');
 
+  const withQuotes = await render([{
+    ...recent,
+    texto: 'Texto principal',
+    citacoes: { introducao: 'Manifestação do Conselho', trechos: ['Excelente <iniciativa>.'] },
+  }]);
+  assert.ok(withQuotes.indexOf('Texto principal') < withQuotes.indexOf('Leia mais'));
+  assert.ok(withQuotes.indexOf('Leia mais') < withQuotes.indexOf('Manifestação do Conselho'));
+  assert.match(withQuotes, /aria-controls="news-featured-text news-featured-quotes"/);
+  assert.match(withQuotes, /id="news-featured-quotes" hidden/);
+  assert.match(withQuotes, /<blockquote lang="es"[^>]*><em>Excelente &lt;iniciativa&gt;\.<\/em>/);
+  console.log('OK: citações em itálico depois de Leia mais, com texto escapado.');
+
+
 
   const archived = Array.from({ length: 5 }, (_, index) => ({
     title: `Notícia do arquivo ${index + 1}`,
