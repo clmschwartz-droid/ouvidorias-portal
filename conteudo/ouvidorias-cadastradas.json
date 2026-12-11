@@ -664,6 +664,19 @@
       "atualizado_em": "2026-11-11"
     },
     {
+      "id": "OUV-000346",
+      "nome": "Fundação Universidade Federal de Rondônia- UNIR",
+      "orgao": "",
+      "municipio": "",
+      "uf": "",
+      "esfera": "Federal",
+      "poder": "Executivo",
+      "site": "https://ouvidoria.unir.br/homepage",
+      "email": "ouvidoria@unir.br",
+      "telefone": "(69)2182-2050",
+      "atualizado_em": "2026-12-11"
+    },
+    {
       "id": "OUV-000344",
       "nome": "Fundação Vale do Taquari de Educação e Desenvolvimento Social (Fuvates)",
       "orgao": "",
@@ -1637,6 +1650,19 @@
       "email": "ouvidoria@seduc.to.gov.br",
       "telefone": "(63)3027-3720",
       "atualizado_em": "2026-11-10"
+    },
+    {
+      "id": "OUV-000347",
+      "nome": "Ouvidoria da Secretaria do Trabalho do Ceará",
+      "orgao": "Secretaria do Trabalho do Ceará",
+      "municipio": "",
+      "uf": "CE",
+      "esfera": "",
+      "poder": "Executivo",
+      "site": "",
+      "email": "ouvidoria@trabalho.ce.gov.br",
+      "telefone": "(85) 3376-1100",
+      "atualizado_em": "2026-12-11"
     },
     {
       "id": "OUV-000007",
@@ -3093,6 +3119,19 @@
       "email": "ouvidoria@itapiranga.sc.gov.br",
       "telefone": "(49)3678-7757",
       "atualizado_em": "2026-11-11"
+    },
+    {
+      "id": "OUV-000345",
+      "nome": "Ouvidoria Municipal de Jacupiranga",
+      "orgao": "Prefeitura Municipal de JACUPIRANGA",
+      "municipio": "JACUPIRANGA",
+      "uf": "SP",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://jacupiranga.1doc.com.br/atendimento",
+      "email": "ouvidoria@jacupiranga.sp.gov.br",
+      "telefone": "(13)3864-6144",
+      "atualizado_em": "2026-12-11"
     },
     {
       "id": "OUV-000131",
