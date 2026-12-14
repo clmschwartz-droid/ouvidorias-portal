@@ -1795,6 +1795,19 @@
       "atualizado_em": "2026-11-03"
     },
     {
+      "id": "OUV-000350",
+      "nome": "Ouvidoria do Gabinete do Prefeito de Florianópolis",
+      "orgao": "Gabinete do Prefeito",
+      "municipio": "Florianópolis",
+      "uf": "SC",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "",
+      "email": "ouvidoria.gapre@floripa.sc.gov.br",
+      "telefone": "0800 234 1777",
+      "atualizado_em": "2026-12-14"
+    },
+    {
       "id": "OUV-000315",
       "nome": "Ouvidoria do IF Goiano",
       "orgao": "IF Goiano",
@@ -3236,6 +3249,19 @@
       "email": "",
       "telefone": "(49) 3335-0066",
       "atualizado_em": "2026-11-09"
+    },
+    {
+      "id": "OUV-000348",
+      "nome": "Ouvidoria municipal de São João da Baliza",
+      "orgao": "Prefeitura Municipal de São João da Baliza",
+      "municipio": "São João da Baliza",
+      "uf": "RR",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://saojoaodabaliza.rr.gov.br/ouvidoria-municipal/",
+      "email": "ouvidoria@sjb.rr.gov.br",
+      "telefone": "(95) 98413-6027",
+      "atualizado_em": "2026-12-14"
     },
     {
       "id": "OUV-000051",
