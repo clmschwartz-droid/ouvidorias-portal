@@ -3238,6 +3238,19 @@
       "atualizado_em": "2026-11-23"
     },
     {
+      "id": "OUV-000351",
+      "nome": "Ouvidoria Municipal de Pitimbu",
+      "orgao": "Prefeitura Municipal de Pitimbu",
+      "municipio": "Pitimbu",
+      "uf": "PB",
+      "esfera": "Municipal",
+      "poder": "Executivo",
+      "site": "https://www.pitimbu.pb.gov.br/ouvidoria",
+      "email": "ouvidoria@pitimbu.pb.gov.br",
+      "telefone": "(83)98206-2624",
+      "atualizado_em": "2026-12-15"
+    },
+    {
       "id": "OUV-000256",
       "nome": "Ouvidoria Municipal de Planalto Alegre",
       "orgao": "",
