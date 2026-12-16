@@ -1,0 +1,27 @@
+{
+  "tipo": "Notícia",
+  "title": "Ouvidoria do STF passa a oferecer atendimento presencial em Libras",
+  "date": "2026-12-04",
+  "publicado": true,
+  "subtitulo": "O novo serviço é voltado a pessoas surdas e com deficiência auditiva usuárias da Língua Brasileira de Sinais e funciona presencialmente, mediante agendamento.",
+  "texto": "A Ouvidoria do Supremo Tribunal Federal (STF) passou a oferecer atendimento presencial em Língua Brasileira de Sinais (Libras), voltado a pessoas surdas e com deficiência auditiva usuárias da língua. A iniciativa foi anunciada em 3 de dezembro de 2026 pelo presidente da Corte, ministro Edson Fachin, na abertura da sessão plenária, em alusão ao Dia Internacional das Pessoas com Deficiência. Segundo o Tribunal, o objetivo é ampliar a acessibilidade e reduzir barreiras de comunicação no contato do cidadão com a instituição.\n\nO atendimento é realizado por um atendente da Ouvidoria acompanhado de um intérprete de Libras, no edifício anexo II-A do STF, no térreo, sala C013, em Brasília (DF). Ocorre nos dias úteis, de segunda a sexta-feira, das 11h às 19h, com duração de até uma hora por atendimento. O agendamento deve ser feito por formulário disponível na página da Ouvidoria no portal do STF, com antecedência mínima de sete dias úteis, e a confirmação é enviada ao e-mail informado.\n\nA medida tem fundamento na Lei n. 10.436/2002, que reconhece a Libras como meio legal de comunicação e expressão, no Decreto n. 5.626/2005, na Lei Brasileira de Inclusão (Lei n. 13.146/2015) e na Resolução CNJ n. 401/2021. De acordo com a divulgação, o presidente Edson Fachin afirmou que a coerência entre palavra e ação começa em casa, cabendo ao Tribunal garantir direitos também pelo exemplo de suas práticas. A juíza-ouvidora Flavia da Costa Viana destacou que ouvir a sociedade exige falar a língua de quem procura a Corte.\n\nNo mesmo dia, a Ouvidoria realizou a sétima edição do programa STF Escuta, dedicada às pessoas com deficiência. Os demais canais da Ouvidoria seguem disponíveis: telefone (61) 3217-3000, das 8h às 20h, e assistente virtual pelo WhatsApp, no número (61) 3217-3003. O atendimento presencial convencional ocorre na Praça dos Três Poderes, em Brasília, das 11h às 19h.",
+  "autor": "Supremo Tribunal Federal (STF)",
+  "fonte": "Portal STF — Notícias do STF",
+  "local": "Brasília, DF",
+  "link": "https://noticias.stf.jus.br/postsnoticias/ouvidoria-do-stf-amplia-acessibilidade-e-lanca-atendimento-em-libras/",
+  "link_label": "Leia a notícia no Portal do STF",
+  "link_nova_aba": true,
+  "links": [
+    {
+      "nova_aba": true,
+      "download": false,
+      "label": "Acesse a página da Ouvidoria do STF",
+      "url": "https://portal.stf.jus.br/ouvidoria/"
+    }
+  ],
+  "imagem": "/noticias/preview.webp",
+  "imagem_legenda": "Ouvidoria do STF passa a oferecer atendimento presencial em Libras, anunciado em 3 de dezembro de 2026. Arte: Portal das Ouvidorias Públicas do Brasil.",
+  "arquivo_label": "Baixar arquivo",
+  "destaque": false,
+  "substitui": ""
+}
