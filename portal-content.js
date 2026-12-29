@@ -197,7 +197,7 @@
       ? `<button type="button" class="news-read-more" aria-expanded="false" aria-controls="${[item.texto && 'news-featured-text', quotes && 'news-featured-quotes'].filter(Boolean).join(' ')}"${quotes ? '' : ' hidden'}>Leia mais</button>`
       : '';
     const share = !secondary && item._slug
-      ? `<button type="button" class="news-share" data-news-share="${esc(item._slug)}">Copiar link da notícia</button><span class="news-share-status" role="status"></span>`
+      ? `<button type="button" class="news-share" data-news-share="${esc(item._slug)}">Copiar link da notícia</button><span class="news-share-status" role="status"></span><div hidden><input type="url" readonly aria-label="Link da notícia" class="w-full mt-2 p-2 border rounded text-sm"></div>`
       : '';
     return `<article class="news-card news-card-${variant} bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       ${featured ? `<div class="p-3 text-white text-xs font-bold uppercase tracking-wider" style="background-color:#4B9DAB;">${esc(item.tipo || 'Notícia')} em destaque</div>` : ''}
@@ -275,12 +275,19 @@
     url.search = '';
     url.hash = `noticia/${button.dataset.newsShare}`;
     const status = button.nextElementSibling;
+    const fallback = status.nextElementSibling;
+    const input = fallback.querySelector('input');
     status.textContent = '';
+    input.value = url.href;
+    fallback.hidden = false;
     try {
       await navigator.clipboard.writeText(url.href);
       status.textContent = 'Link copiado.';
+      fallback.hidden = true;
     } catch {
-      window.prompt('Copie o link da notícia', url.href);
+      status.textContent = 'Selecione e copie o endereço abaixo.';
+      input.focus();
+      input.select();
     }
   }
 
