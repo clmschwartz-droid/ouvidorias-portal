@@ -1,0 +1,23 @@
+{
+  "tipo": "Notícia",
+  "title": "ILO manifesta repúdio ao ataque dos Estados Unidos a Cuba",
+  "date": "2026-12-29",
+  "publicado": true,
+  "subtitulo": "Em comunicado, a entidade pede que a comunidade internacional atue para evitar novas ações militares e reduzir as tensões no continente",
+  "texto": "Em declaração divulgada em 29 de dezembro, o Conselho Diretivo do Instituto Latino-Americano do Ombudsman – Defensorias do Povo (ILO) repudiou o ataque militar dos Estados Unidos a Cuba, ocorrido no dia anterior. O Instituto considera que a ação violou o direito internacional e a soberania cubana e reafirma os princípios da Carta das Nações Unidas, entre eles a proibição da ameaça ou do uso da força contra a integridade territorial ou a independência política de qualquer Estado.\n\nO ILO manifestou solidariedade à população cubana, já afetada por crises econômicas, climáticas e sociais, e pediu que a comunidade internacional atue para conter a escalada do conflito. O Conselho defendeu ainda a solução pacífica das controvérsias e o fortalecimento do multilateralismo, com diálogo, diplomacia, cooperação e respeito aos direitos humanos.",
+  "links": [
+    {
+      "label": "Leia a íntegra da declaração em português (PDF)",
+      "url": "/documentos/ilo-declaracao-cuba-2026-12-29-pt.pdf",
+      "nova_aba": true,
+      "download": false
+    },
+    {
+      "label": "Leia a íntegra da declaração em espanhol (PDF)",
+      "url": "/documentos/ilo-declaracao-cuba-2026-12-29-es.pdf",
+      "nova_aba": true,
+      "download": false
+    }
+  ],
+  "destaque": true
+}
