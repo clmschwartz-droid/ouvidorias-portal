@@ -1,0 +1,44 @@
+{% assign noticia = site.data.noticias[page.news_slug] %}
+{% assign publicacao = noticia.date | append: " 00:00:00 -0300" | date: "%s" | plus: 0 %}
+{% assign agora = site.time | date: "%s" | plus: 0 %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if noticia.title and noticia.publicado != false and publicacao <= agora %}
+    {% assign portal = "https://ouvidoriasbrasileiras.com.br" %}
+    {% assign endereco = portal | append: page.url %}
+    {% assign leitura = "/" | relative_url | append: "#noticia/" | append: page.news_slug %}
+    {% assign descricao = noticia.subtitulo | default: noticia.title %}
+    <title>{{ noticia.title | escape }}</title>
+    <meta name="description" content="{{ descricao | escape }}">
+    <link rel="canonical" href="{{ endereco | escape }}">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Portal das Ouvidorias Brasileiras">
+    <meta property="og:title" content="{{ noticia.title | escape }}">
+    <meta property="og:description" content="{{ descricao | escape }}">
+    <meta property="og:url" content="{{ endereco | escape }}">
+    <meta property="og:image" content="{{ portal }}/social-card.jpg?v=2">
+    <meta property="og:image:alt" content="Marca do Portal das Ouvidorias Brasileiras">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ noticia.title | escape }}">
+    <meta name="twitter:description" content="{{ descricao | escape }}">
+    <meta name="twitter:image" content="{{ portal }}/social-card.jpg?v=2">
+  {% else %}
+    <meta name="robots" content="noindex">
+    <title>Notícia indisponível</title>
+  {% endif %}
+</head>
+<body>
+  {% if leitura %}
+    <script>window.location.replace({{ leitura | jsonify }});</script>
+    <h1>{{ noticia.title | escape }}</h1>
+    <p><a href="{{ leitura | escape }}">Ler a notícia no Portal das Ouvidorias Brasileiras</a></p>
+  {% else %}
+    <h1>Notícia indisponível</h1>
+    <p><a href="{{ '/' | relative_url }}#noticias">Notícias e formação</a></p>
+  {% endif %}
+</body>
+</html>

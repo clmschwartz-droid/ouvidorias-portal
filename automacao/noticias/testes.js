@@ -218,16 +218,35 @@ async function main() {
 
   const siteIndex = process.argv.indexOf('--site');
   if (siteIndex !== -1) {
-    const generated = JSON.parse(fs.readFileSync(path.resolve(root, process.argv[siteIndex + 1], 'conteudo/noticias.json'), 'utf8'));
+    const site = path.resolve(root, process.argv[siteIndex + 1]);
+    const generated = JSON.parse(fs.readFileSync(path.join(site, 'conteudo/noticias.json'), 'utf8'));
     assert.deepEqual(Object.keys(generated), ['items']);
     assert.ok(Array.isArray(generated.items));
     const ordered = (list) => [...list].sort((a, b) => `${a.date} ${a.title}`.localeCompare(`${b.date} ${b.title}`));
     const slugs = fs.readdirSync(path.join(root, folder)).filter((name) => name.endsWith('.json'))
       .sort().map((name) => path.basename(name, '.json'));
-    const withSlugs = items.map((item, index) => ({ ...item, _slug: slugs[index] }));
+    const shareSlug = '2026-12-29-ilo-repudio-ataque-estados-unidos-cuba';
+    const sharePath = `/noticias/${shareSlug}/`;
+    const withSlugs = items.map((item, index) => ({
+      ...item,
+      _slug: slugs[index],
+      ...(slugs[index] === shareSlug ? { _share_path: sharePath } : {}),
+    }));
     assert.deepEqual(ordered(generated.items), ordered(withSlugs), 'O JSON do Pages deve conservar os campos e o identificador de cada notícia.');
     assert.equal(await render(generated.items), await render(withSlugs));
     console.log('OK: JSON produzido pelo build real do Pages igual aos arquivos editoriais, campo a campo.');
+    const sharedArticle = withSlugs.find((item) => item._slug === shareSlug);
+    const page = fs.readFileSync(path.join(site, sharePath, 'index.html'), 'utf8');
+    if (sharedArticle?.publicado !== false && sharedArticle?.date <= new Date().toISOString().slice(0, 10)) {
+      assert.ok(page.includes(`property="og:title" content="${escape(sharedArticle.title)}"`));
+      assert.ok(page.includes(`property="og:url" content="https://ouvidoriasbrasileiras.com.br${sharePath}"`));
+      assert.ok(page.includes(`href="/#noticia/${shareSlug}"`));
+      const opened = await render(generated.items, '2099-01-01T12:00:00Z', `#noticia/${shareSlug}`);
+      assert.ok(opened.article.includes(`data-news-share-path="${sharePath}"`));
+    } else {
+      assert.doesNotMatch(page, /property="og:title"/);
+    }
+    console.log('OK: prévia lê os dados da notícia no HTML e abre a matéria no Portal.');
   }
 }
 

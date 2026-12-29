@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '_data/noticias/**'
+      - '_layouts/noticia-compartilhavel.html'
+      - 'noticias/**/index.html'
       - 'conteudo/noticias.json'
       - 'admin/config.yml'
       - 'portal-content.js'
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - '_data/noticias/**'
+      - '_layouts/noticia-compartilhavel.html'
+      - 'noticias/**/index.html'
       - 'conteudo/noticias.json'
       - 'admin/config.yml'
       - 'portal-content.js'

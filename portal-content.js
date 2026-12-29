@@ -197,7 +197,7 @@
       ? `<button type="button" class="news-read-more" aria-expanded="false" aria-controls="${[item.texto && 'news-featured-text', quotes && 'news-featured-quotes'].filter(Boolean).join(' ')}"${quotes ? '' : ' hidden'}>Leia mais</button>`
       : '';
     const share = !secondary && item._slug
-      ? `<button type="button" class="news-share" data-news-share="${esc(item._slug)}">Copiar link da notícia</button><span class="news-share-status" role="status"></span><div hidden><input type="url" readonly aria-label="Link da notícia" class="w-full mt-2 p-2 border rounded text-sm"></div>`
+      ? `<button type="button" class="news-share" data-news-share="${esc(item._slug)}" data-news-share-path="${esc(item._share_path)}">Copiar link da notícia</button><span class="news-share-status" role="status"></span><div hidden><input type="url" readonly aria-label="Link da notícia" class="w-full mt-2 p-2 border rounded text-sm"></div>`
       : '';
     return `<article class="news-card news-card-${variant} bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       ${featured ? `<div class="p-3 text-white text-xs font-bold uppercase tracking-wider" style="background-color:#4B9DAB;">${esc(item.tipo || 'Notícia')} em destaque</div>` : ''}
@@ -271,9 +271,11 @@
   async function copyNewsLink(event) {
     const button = event.target.closest('[data-news-share]');
     if (!button) return;
-    const url = new URL(window.location.href);
+    const sharePath = button.dataset.newsSharePath;
+    const url = /^\/(?!\/)[\w/-]+\/$/.test(sharePath)
+      ? new URL(sharePath, window.location.href)
+      : new URL(window.location.pathname + `#noticia/${button.dataset.newsShare}`, window.location.href);
     url.search = '';
-    url.hash = `noticia/${button.dataset.newsShare}`;
     const status = button.nextElementSibling;
     const fallback = status.nextElementSibling;
     const input = fallback.querySelector('input');
