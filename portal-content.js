@@ -150,6 +150,7 @@
     });
 
     const visiveis = available.filter((item) => item.publicado !== false);
+    setupNewsPermalinks(visiveis);
     if (!visiveis.length) return;
 
     // A ordem depende da data editorial, nunca do momento em que a edição foi salva/publicada.
@@ -186,6 +187,7 @@
   function newsCard(item, variant, index) {
     const featured = variant === 'featured';
     const secondary = variant === 'secondary';
+    const heading = variant === 'standalone' ? 'h2' : 'h3';
     const image = safeUrl(item.imagem);
     const meta = [datePt(item.date), item.local ? esc(item.local) : ''].filter(Boolean).join(' · ');
     const buttons = linkButtons(item);
@@ -194,20 +196,24 @@
     const readMore = featured && (item.texto || quotes)
       ? `<button type="button" class="news-read-more" aria-expanded="false" aria-controls="${[item.texto && 'news-featured-text', quotes && 'news-featured-quotes'].filter(Boolean).join(' ')}"${quotes ? '' : ' hidden'}>Leia mais</button>`
       : '';
+    const share = !secondary && item._slug
+      ? `<button type="button" class="news-share" data-news-share="${esc(item._slug)}">Copiar link da notícia</button><span class="news-share-status" role="status"></span>`
+      : '';
     return `<article class="news-card news-card-${variant} bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
       ${featured ? `<div class="p-3 text-white text-xs font-bold uppercase tracking-wider" style="background-color:#4B9DAB;">${esc(item.tipo || 'Notícia')} em destaque</div>` : ''}
       <div class="news-card-body p-6 md:p-8">
         ${image ? `<figure class="news-card-image mb-5 overflow-hidden rounded-lg bg-slate-50"><img src="${image}" alt="${esc(item.imagem_alt || item.title)}" class="w-full h-auto block">${item.imagem_legenda ? `<figcaption class="px-3 py-2 text-[11px] leading-relaxed text-slate-500 border-t border-slate-100">${esc(item.imagem_legenda)}</figcaption>` : ''}</figure>` : ''}
         <div class="news-card-kicker text-[10px] font-bold uppercase tracking-wider mb-2" style="color:#3d7f8c;">${esc(item.tipo || 'Notícia')}</div>
-        <h3${variant === 'detail' ? ' id="news-dialog-title"' : ''} class="news-card-title text-xl font-bold text-slate-800 mb-1">${secondary ? `<button type="button" class="news-open" data-news-index="${index}" aria-haspopup="dialog">${title}</button>` : title}</h3>
+        <${heading}${variant === 'detail' ? ' id="news-dialog-title"' : ''} class="news-card-title text-xl font-bold text-slate-800 mb-1">${secondary ? `<button type="button" class="news-open" data-news-index="${index}" aria-haspopup="dialog">${title}</button>` : title}</${heading}>
         ${item.subtitulo ? `<p class="news-card-subtitle text-sm text-slate-500 mb-4">${esc(item.subtitulo)}</p>` : ''}
         ${meta ? `<p class="text-xs text-slate-500 mb-4">${meta}</p>` : ''}
-        ${item.texto && !secondary ? `<p${featured ? ' id="news-featured-text"' : ''} class="news-card-text text-sm text-slate-600 leading-relaxed mb-4${featured ? ' news-text-collapsed' : ''}${quotes ? ' whitespace-pre-line' : ''}">${esc(item.texto)}</p>` : ''}
+        ${item.texto && !secondary ? `<p${featured ? ' id="news-featured-text"' : ''} class="news-card-text text-sm text-slate-600 leading-relaxed mb-4 whitespace-pre-line${featured ? ' news-text-collapsed' : ''}">${esc(item.texto)}</p>` : ''}
         ${readMore}
         ${quotes ? `<div${featured ? ' id="news-featured-quotes" hidden' : ''}>${quotes}</div>` : ''}
         ${item.autor ? `<p class="text-xs text-slate-500${item.fonte ? ' mb-1' : ' mb-4'}">Por ${esc(item.autor)}</p>` : ''}
         ${item.fonte ? `<p class="text-xs text-slate-500 mb-4">Fonte: ${esc(item.fonte)}</p>` : ''}
         ${buttons ? `<div class="news-card-actions flex flex-wrap gap-2 pt-2">${buttons}</div>` : ''}
+        ${share}
       </div>
     </article>`;
   }
@@ -235,6 +241,47 @@
       dialog.scrollTop = 0;
       if (window.lucide) window.lucide.createIcons();
     });
+  }
+
+  function setupNewsPermalinks(items) {
+    const section = document.getElementById('noticia');
+    if (!section) return;
+    const content = section.querySelector('.news-permalink-content');
+
+    const openFromHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith('#noticia/')) {
+        if (hash === '#noticias' || !section.classList.contains('hidden')) window.navigate('noticias');
+        return;
+      }
+      const item = items.find((entry) => entry._slug === hash.slice('#noticia/'.length));
+      content.innerHTML = item
+        ? newsCard(item, 'standalone')
+        : '<h2 class="text-xl font-bold">Notícia indisponível</h2>';
+      window.navigate('noticia');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.addEventListener('hashchange', openFromHash);
+    document.getElementById('noticias').addEventListener('click', copyNewsLink);
+    section.addEventListener('click', copyNewsLink);
+    openFromHash();
+  }
+
+  async function copyNewsLink(event) {
+    const button = event.target.closest('[data-news-share]');
+    if (!button) return;
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.hash = `noticia/${button.dataset.newsShare}`;
+    const status = button.nextElementSibling;
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      status.textContent = 'Link copiado.';
+    } catch {
+      window.prompt('Copie o link da notícia', url.href);
+    }
   }
 
   function setupNewsReadMore(host) {

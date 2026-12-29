@@ -19,28 +19,40 @@ function readItems(directory) {
 const beforeMidnight = '2026-12-10T02:59:59Z';
 const midnight = '2026-12-10T03:00:00Z';
 
-async function render(items, now = beforeMidnight) {
+async function render(items, now = beforeMidnight, hash = '') {
   class FixedDate extends Date {
     constructor(...args) {
       super(...(args.length ? args : [now]));
     }
   }
   const host = { innerHTML: '', querySelector: () => null };
+  const article = { innerHTML: '' };
+  const sections = [];
+  const section = { querySelector: () => article, addEventListener: () => {} };
   let ready;
   const context = {
     console, Intl, Date: FixedDate,
-    window: { location: { hostname: 'ouvidoriasbrasileiras.com.br' } },
+    window: {
+      location: { hostname: 'ouvidoriasbrasileiras.com.br', hash },
+      addEventListener: () => {},
+      navigate: (id) => sections.push(id),
+    },
     document: {
       readyState: 'loading',
       addEventListener: (name, callback) => { if (name === 'DOMContentLoaded') ready = callback; },
-      getElementById: (id) => id === 'noticias-dinamicas' ? host : null,
+      getElementById: (id) => {
+        if (id === 'noticias-dinamicas') return host;
+        if (hash && id === 'noticia') return section;
+        if (hash && id === 'noticias') return { addEventListener: () => {} };
+        return null;
+      },
       querySelectorAll: () => [],
     },
     fetch: async (url) => ({ ok: true, json: async () => url === 'conteudo/noticias.json' ? { items } : {} }),
   };
   vm.runInNewContext(source, context);
   await ready();
-  return host.innerHTML;
+  return hash ? { article: article.innerHTML, sections } : host.innerHTML;
 }
 
 async function main() {
@@ -130,6 +142,34 @@ async function main() {
   assert.equal([...archiveHtml.matchAll(/class="news-archive-item"/g)].length, archived.length);
   console.log('OK: todas as notícias publicadas têm chamada e só três entram na faixa lateral.');
 
+  const shareable = await render([
+    { ...recent, _slug: 'plantao-recente' },
+    { ...hidden, _slug: 'noticia-oculta' },
+    { ...scheduled, _slug: 'materia-agendada' },
+  ]);
+  assert.match(shareable, /data-news-share="plantao-recente"/);
+  assert.doesNotMatch(shareable, /noticia-oculta|materia-agendada/);
+
+  const byLink = [
+    { ...recent, _slug: 'plantao-recente', texto: 'Íntegra da matéria', links: [
+      { label: 'Declaração em português', url: '/documentos/nota-pt.pdf' },
+      { label: 'Declaração em espanhol', url: '/documentos/nota-es.pdf' },
+    ] },
+    { ...hidden, _slug: 'noticia-oculta', texto: 'Matéria oculta' },
+    { ...scheduled, _slug: 'materia-agendada', texto: 'Matéria futura' },
+  ];
+  const opened = await render(byLink, beforeMidnight, '#noticia/plantao-recente');
+  assert.deepEqual(opened.sections, ['noticia']);
+  assert.match(opened.article, /Íntegra da matéria/);
+  assert.match(opened.article, /href="\/documentos\/nota-pt.pdf"/);
+  assert.match(opened.article, /href="\/documentos\/nota-es.pdf"/);
+  for (const slug of ['noticia-oculta', 'materia-agendada', 'inexistente']) {
+    const requested = await render(byLink, beforeMidnight, `#noticia/${slug}`);
+    assert.match(requested.article, /Notícia indisponível/);
+    assert.doesNotMatch(requested.article, /Matéria oculta|Matéria futura/);
+  }
+  console.log('OK: link individual inclui a íntegra e os PDFs, com o mesmo controle editorial da lista.');
+
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'noticias-editorial-'));
   try {
     const git = (...args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim();
@@ -182,8 +222,11 @@ async function main() {
     assert.deepEqual(Object.keys(generated), ['items']);
     assert.ok(Array.isArray(generated.items));
     const ordered = (list) => [...list].sort((a, b) => `${a.date} ${a.title}`.localeCompare(`${b.date} ${b.title}`));
-    assert.deepEqual(ordered(generated.items), ordered(items), 'O JSON do Pages deve conservar todos os campos e não incluir rascunhos de outras branches.');
-    assert.equal(await render(generated.items), actualHtml);
+    const slugs = fs.readdirSync(path.join(root, folder)).filter((name) => name.endsWith('.json'))
+      .sort().map((name) => path.basename(name, '.json'));
+    const withSlugs = items.map((item, index) => ({ ...item, _slug: slugs[index] }));
+    assert.deepEqual(ordered(generated.items), ordered(withSlugs), 'O JSON do Pages deve conservar os campos e o identificador de cada notícia.');
+    assert.equal(await render(generated.items), await render(withSlugs));
     console.log('OK: JSON produzido pelo build real do Pages igual aos arquivos editoriais, campo a campo.');
   }
 }

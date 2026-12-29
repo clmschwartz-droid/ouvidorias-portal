@@ -98,7 +98,7 @@
         .pending-badge .tip { left:0; transform:none; bottom:145%; }
     </style>
     <link rel="stylesheet" href="visual-maceio.css">
-    <link rel="stylesheet" href="visual-maceio-ajustes.css?v=20261201-1">
+    <link rel="stylesheet" href="visual-maceio-ajustes.css?v=20261229-1">
     <link rel="stylesheet" href="portal-directory.css?v=20261008-1">
     <meta name="theme-color" content="#111313">
 </head>
@@ -231,6 +231,10 @@
         </section>
 
         <!-- ================= SEÇÃO: NOTÍCIAS ================= -->
+        <section id="noticia" class="section-content hidden p-6 md:p-10 max-w-4xl mx-auto fade-in">
+            <a href="#noticias" class="news-share">Voltar para Notícias e formação</a>
+            <div class="news-permalink-content mt-4"></div>
+        </section>
         <section id="noticias" class="section-content hidden p-6 md:p-10 max-w-4xl mx-auto fade-in">
             <h2 class="text-3xl font-bold text-slate-800 mb-2">Notícias e formação</h2>
             <p class="text-slate-500 mb-8 pb-4 border-b">Notícias, eventos e oportunidades de formação em ouvidoria.</p>
@@ -2090,6 +2094,9 @@
         let mapLoaded = false;
 
         function navigate(targetId) {
+            if (targetId !== 'noticia' && window.location.hash.startsWith('#noticia/')) {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
             // Esconde todas as seções
             document.querySelectorAll('.section-content').forEach(el => {
                 el.classList.add('hidden');
@@ -2106,7 +2113,8 @@
                 section.classList.remove('hidden');
                 section.scrollTop = 0;
             }
-            const activeButton = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+            const menuId = targetId === 'noticia' ? 'noticias' : targetId;
+            const activeButton = document.querySelector(`.nav-link[data-target="${menuId}"]`);
             if (activeButton) activeButton.classList.add('active');
 
             // Cada troca de aba começa no topo, sem herdar a rolagem da aba anterior.
@@ -2352,7 +2360,7 @@
     <script src="portal-analytics.js"></script>
     <script src="form-scroll-fix.js?v=20261001-1"></script>
     <script src="portal-campaign.js?v=20261016-1"></script>
-    <script src="portal-content.js?v=20261210-1"></script>
+    <script src="portal-content.js?v=20261229-1"></script>
     <script src="portal-directory.js?v=20261110-1"></script>
     <script src="scroll-cues.js?v=20261201-1"></script>
 </body>
