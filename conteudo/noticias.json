@@ -3,6 +3,10 @@ layout: null
 ---
 {
   "items": [
-    {% for noticia in site.data.noticias %}{"_slug":{{ noticia[0] | jsonify }},{{ noticia[1] | jsonify | remove_first: '{' }}{% unless forloop.last %},{% endunless %}{% endfor %}
+    {% assign paginas_compartilhaveis = site.pages | where: "layout", "noticia-compartilhavel" %}
+    {% for noticia in site.data.noticias %}
+      {% assign pagina = paginas_compartilhaveis | where: "news_slug", noticia[0] | first %}
+      {"_slug":{{ noticia[0] | jsonify }},{% if pagina %}"_share_path":{{ pagina.url | relative_url | jsonify }},{% endif %}{{ noticia[1] | jsonify | remove_first: '{' }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
   ]
 }
